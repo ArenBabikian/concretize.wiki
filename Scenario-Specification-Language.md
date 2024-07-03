@@ -110,7 +110,7 @@ There are two types of constraints: static and behavior.
 
 ## Static Constraints (for MHS Solver Only)
 
-To generate the initial configuration of the scene, the user defines *static* constraints, which include
+To generate the initial configuration of the scene, the user defines *static* constraints, which are handled by the MHS solver, including
 
 - Position Constraints
   - `hasToLeft(source_actor, target_actor)`: The `source_actor` has the `target_actor` to the left.
@@ -124,4 +124,12 @@ To generate the initial configuration of the scene, the user defines *static* co
   - `distFar(source_actor, target_actor)`: The `source_actor` is far from the `target_actor`.
 
 - Placement constraints
-  - `onRegion(source_actor, target_region)`: The `source_actor` is on the `target_region`. Note that the target can be either a *region type* (e.g., `Junction`, `Road`, `Walkable`, `Drivable`) or the ID of a *specific region* on the map.
+  - `onRegion(source_actor, target_region)`: The `source_actor` is on the `target_region`. The target can be either a *region type* (e.g., `Junction`, `Road`, `Walkable`, `Drivable`) or the ID of a *specific region* on the map.
+
+## Behavior Constraints (for Complete Solver Only)
+
+For the dynamic behavior that will take place as the scenario progresses, the user defines *behavior* constraints, which are handled by the complete solver, including
+
+- `doesManeuver(source_car, target_maneuver)`: The `source_car` performs the `target_maneuver`. The target can be either a *maneuver type* (e.g., `left_turn`, `right_turn`) or the ID of a *specific maneuver*.
+
+- `collision(source_actor, target_actor)`: The `source_actor` and the `target_actor` will collide.
