@@ -97,3 +97,31 @@ Car c1;
 Pedestrian p1;
     speed: 5;
 ```
+
+# Constraints
+
+Constraints specify the requirements of the placement or the behavior of the actors defined, in the form of binary relations:
+
+```
+constraint(source, target);
+```
+
+There are two types of constraints: static and behavior.
+
+## Static Constraints (for MHS Solver Only)
+
+To generate the initial configuration of the scene, the user defines *static* constraints, which include
+
+- Position Constraints
+  - `hasToLeft(source_actor, target_actor)`: The `source_actor` has the `target_actor` to the left.
+  - `hasToRight(source_actor, target_actor)`: The `source_actor` has the `target_actor` to the right.
+  - `hasInFront(source_actor, target_actor)`: The `source_actor` has the `target_actor` in front.
+  - `hasBehind(source_actor, target_actor)`: The `source_actor` has the `target_actor` behind.
+
+- Distance constraints
+  - `distClose(source_actor, target_actor)`: The `source_actor` is close to the `target_actor`.
+  - `distMed(source_actor, target_actor)`: The `source_actor` is of medium distance to the `target_actor`.
+  - `distFar(source_actor, target_actor)`: The `source_actor` is far from the `target_actor`.
+
+- Placement constraints
+  - `onRegion(source_actor, target_region)`: The `source_actor` is on the `target_region`. Note that the target can be either a *region type* (e.g., `Junction`, `Road`, `Walkable`, `Drivable`) or the ID of a *specific region* on the map.
