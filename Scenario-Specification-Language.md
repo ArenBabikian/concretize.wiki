@@ -4,7 +4,7 @@ The exact, complete grammar is available at [src/language/grammar.tx](https://gi
 
 A specification in this language contains three parts: (1) parameters, (2) actors, and (3) constraints. In the current implementation of the tool, they need to be written in the aforementioned order.
 
-## Parameters
+# Parameters
 
 At the start of the specification, you can define several parameters in the format of
 ```
@@ -14,7 +14,7 @@ to specify the general setup of the generation process (which is independent fro
 
 Parameters can be used to customize the following scopes:
 
-### Approach
+## Approach
 
 The parameter `approach` specifies whether to use the metaheuristic search (MHS) or the complete solver. The value can be either `"mhs"` or `"complete"`, e.g.,
 
@@ -22,7 +22,7 @@ The parameter `approach` specifies whether to use the metaheuristic search (MHS)
 Param approach: "mhs";
 ```
 
-### Scenario Generation Process
+## Scenario Generation Process
 
 - `map`: The map where the scenario takes place, e.g.,
 ```
@@ -34,7 +34,7 @@ Param map: "Town05";
 Param num_of_scenarios: 2;
 ```
 
-#### For the MHS Solver Only
+### For the MHS Solver Only
 
 - `algorithm_name`: The name of the specific metaheuristic search algorithm to be used, e.g.,
 ```
@@ -43,14 +43,14 @@ Param algorithm_name: "nsga2";
 
 - `timeout`: The timeout for the search. The value has to be an integer denoting number of seconds.
 
-#### For the Complete Solver Only
+### For the Complete Solver Only
 
 - `junction`: The ID of the junction on the map where the behavior takes place, e.g.,
 ```
 Param junction: 2240;
 ```
 
-### Visualization
+## Visualization
 
 - `color_scheme`: The scheme for the colors of the actors, e.g.,
 ```
@@ -59,7 +59,7 @@ Param color_scheme: "default";
 
 - `zoom_diagram`: Whether to zoom the diagram. The value is either `true` or `false`.
 
-#### For the Complete Solver Only
+### For the Complete Solver Only
 
 - `hide_actors`: Whether to hide actors. The value is either `true` or `false`.
 
