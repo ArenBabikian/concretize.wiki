@@ -66,3 +66,34 @@ Param color_scheme: "default";
 - `show_maneuvers`: Whether to show maneuvers. The value is either `true` or `false`.
 
 - `show_exact_paths`: Whether to show the exact paths. The value is either `true` or `false`.
+
+# Actors
+
+All actors (cars and pedestrians) that will appear in the scenarios need to be explicitly defined in this section.
+
+For each actor, we first need to declare its type (either `Car` or `Pedestrian`) and its name (as identifiers for the constraints to reference), e.g.,
+
+```
+Car c1;
+```
+
+It is also possible to add (optional) attributes to actors, following the declaration as above. Available attributes include the following (note that in the current implementation of the tool, the attributes have to be defined in the following order):
+
+- `isEgo` (for `Car` only): Whether the actor is the *ego* car, which, in the case of dynamic scenarios, means the (autonomous) car that is being tested and analyzed. There must be exactly one ego actor in the scenario. Analysis of simulation results will mostly emphasize the ego car. If the car is an ego car, we simply need to write `isEgo;` after the declaration, e.g.,
+```
+Car c1;
+    isEgo;
+```
+
+- `color` (for `Car` only): If this attribute is specified, in the scenarios generated, the actor will be shown in the given color, e.g.,
+```
+Car c1;
+    isEgo;
+    color: red;
+```
+
+- `speed`: The speed the actor is at, which can be a specific constant value, a function of time, or a function of the road component, e.g.,
+```
+Pedestrian p1;
+    speed: 5;
+```
